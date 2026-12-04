@@ -1,0 +1,1 @@
+pdfcraft-web-0.23.2/pdfcraft-web-*_bg.wasm filter=lfs diff=lfs merge=lfs -text
