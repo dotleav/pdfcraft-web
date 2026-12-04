@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f4e79" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
     <title>PdfCraft</title>
     
 <script type="module">
@@ -36,5 +41,10 @@ try {
   <body>
     <div id="loading">Loading PdfCraft…<br><small>Menyiapkan aplikasi dan komponen PDF.</small></div>
     <canvas id="pdfcraft"></canvas>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js', {scope: './'}).catch(error => console.warn('PdfCraft service worker:', error));
+      }
+    </script>
   </body>
 </html>
