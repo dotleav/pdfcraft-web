@@ -7,25 +7,34 @@
     
 <script type="module">
 import init, * as bindings from './pdfcraft-web-4f567adfec4b02d7.js';
-const wasm = await init({ module_or_path: 'https://media.githubusercontent.com/media/dotleav/pdfcraft-web/main/pdfcraft-web-4f567adfec4b02d7_bg.wasm' });
-
-
-window.wasmBindings = bindings;
-
-
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
-
+const loading = document.getElementById('loading');
+try {
+  const wasm = await init({ module_or_path: 'https://media.githubusercontent.com/media/dotleav/pdfcraft-web/main/pdfcraft-web-4f567adfec4b02d7_bg.wasm' });
+  window.wasmBindings = bindings;
+  dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+  loading.remove();
+} catch (error) {
+  console.error('PdfCraft failed to start:', error);
+  loading.className = 'error';
+  loading.innerHTML = '<strong>PdfCraft gagal dimuat.</strong><br>Refresh halaman atau periksa koneksi internet Anda.';
+}
 </script>
     <!-- Recognises text off the page's thread (crates/ui-egui/src/workflows/ocr_web.rs). -->
     
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #f1f1f3; }
       canvas { width: 100%; height: 100%; display: block; outline: none; }
+      #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 12px; z-index: 10; background: #f1f1f3; color: #333; font: 16px system-ui, sans-serif; text-align: center; }
+      #loading::before { content: ''; width: 28px; height: 28px; margin: 0 auto; border: 3px solid #ccd1d8; border-top-color: #2d6cdf; border-radius: 50%; animation: spin .8s linear infinite; }
+      #loading.error { color: #a11; padding: 24px; }
+      #loading.error::before { display: none; }
+      @keyframes spin { to { transform: rotate(360deg); } }
       @media (prefers-color-scheme: dark) { html, body { background: #19191c; } }
     </style>
   <link rel="modulepreload" href="./pdfcraft-web-4f567adfec4b02d7.js" crossorigin="anonymous" integrity="sha384-lp11K9VT76gY1V8lpsK7UlHxjsQ5zVcR4REvSB+jNa+facwyJmZZ5+/jIKE4fOQF"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="https://media.githubusercontent.com/media/dotleav/pdfcraft-web/main/pdfcraft-web-4f567adfec4b02d7_bg.wasm" crossorigin="anonymous" integrity="sha384-1fKkWerq4VdKoSCFgKZIRrMpycVomOi+RjrQRTYe7kvnhzOHPRFq5yFZyMlIXgDG" as="fetch" type="application/wasm">  <meta name="pdfcraft-ocr-worker" content="./pdfcraft-ocr-worker-d9a7ea5f70977e3a_loader.js" />
   </head>
   <body>
+    <div id="loading">Loading PdfCraft…<br><small>Menyiapkan aplikasi dan komponen PDF.</small></div>
     <canvas id="pdfcraft"></canvas>
   </body>
 </html>
